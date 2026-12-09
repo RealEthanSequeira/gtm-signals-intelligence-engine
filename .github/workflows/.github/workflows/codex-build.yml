@@ -1,0 +1,28 @@
+name: Codex Build
+on:
+  issues: {types: [labeled]}
+  issue_comment: {types: [created]}
+concurrency: {group: codex-build, cancel-in-progress: false}
+permissions: {contents: write, pull-requests: write, issues: write}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Fail closed: the actor and the issue/comment author must be the repo owner.
+    if: "github.event.sender.login == github.repository_owner && ((github.event_name == 'issues' && github.event.label.name == 'codex' && github.event.issue.author_association == 'OWNER') || (github.event_name == 'issue_comment' && github.event.issue.pull_request == null && startsWith(github.event.comment.body, '/codex') && github.event.comment.author_association == 'OWNER'))"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: python -m pip install --upgrade pip pytest pyyaml
+      - name: Build prompt
+        id: p
+        env: {NUM: "${{ github.event.issue.number }}", TITLE: "${{ github.event.issue.title }}", BODY: "${{ github.event.issue.body }}"}
+        run: |
+          { echo 'prompt<<PEOF'; cat .github/codex/prompt.md
+          echo "#${NUM} ${TITLE}"; echo '----'; echo "$BODY"; echo 'PEOF'; } >> "$GITHUB_OUTPUT"
+      - uses: openai/codex-action@v1
+        with: {openai-api-key: "${{ secrets.OPENAI_API_KEY }}", model: gpt-6.1-sol, permission-profile: ":workspace", output-file: /tmp/codex-final-message.md, prompt: "${{ steps.p.outputs.prompt }}"}
+      - name: Push branch, open PR, post cost report
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", NUM: "${{ github.event.issue.number }}", TITLE: "${{ github.event.issue.title }}", RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"}
+        run: bash .github/codex/finish.sh
