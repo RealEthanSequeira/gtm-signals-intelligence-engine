@@ -3,7 +3,7 @@ on:
   issues: {types: [labeled]}
   issue_comment: {types: [created]}
 concurrency: {group: codex-build, cancel-in-progress: false}
-permissions: {contents: write, pull-requests: write, issues: write, workflows: write}
+permissions: {contents: write, pull-requests: write, issues: write}
 jobs:
   build:
     runs-on: ubuntu-24.04
