@@ -17,6 +17,11 @@ git config user.name "codex-build[bot]"
 git config user.email "codex-build[bot]@users.noreply.github.com"
 git checkout -b "$branch"
 git add -A
+# GITHUB_TOKEN cannot push workflow-file changes; drop any from the commit.
+# CI workflow is added separately by the repo owner.
+git reset -q -- .github/workflows 2>/dev/null || true
+git checkout -- .github/workflows 2>/dev/null || true
+git clean -fdq -- .github/workflows 2>/dev/null || true
 git commit -m "codex: issue #${NUM} - ${TITLE}"
 git push -u origin "$branch"
 pr_url=$(gh pr create --base main --head "$branch" --title "codex: #${NUM} ${TITLE}" --body "$final_msg
