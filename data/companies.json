@@ -1,0 +1,112 @@
+[
+  {
+    "id": "c01",
+    "name": "NimbusLedger",
+    "domain": "nimbusledger.example",
+    "industry": "fintech",
+    "size_band": "51-200",
+    "region": "north america",
+    "cloud_focus": [
+      "aws"
+    ]
+  },
+  {
+    "id": "c02",
+    "name": "RelayForge",
+    "domain": "relayforge.example",
+    "industry": "developer tools",
+    "size_band": "201-500",
+    "region": "europe",
+    "cloud_focus": [
+      "azure"
+    ]
+  },
+  {
+    "id": "c03",
+    "name": "CloudHarbor",
+    "domain": "cloudharbor.example",
+    "industry": "cloud security",
+    "size_band": "501-1000",
+    "region": "asia pacific",
+    "cloud_focus": [
+      "gcp"
+    ]
+  },
+  {
+    "id": "c04",
+    "name": "PartnerPilot",
+    "domain": "partnerpilot.example",
+    "industry": "sales enablement",
+    "size_band": "51-200",
+    "region": "north america",
+    "cloud_focus": [
+      "aws"
+    ]
+  },
+  {
+    "id": "c05",
+    "name": "ChannelNest",
+    "domain": "channelnest.example",
+    "industry": "commerce",
+    "size_band": "201-500",
+    "region": "europe",
+    "cloud_focus": [
+      "azure"
+    ]
+  },
+  {
+    "id": "c06",
+    "name": "AllianceWorks",
+    "domain": "allianceworks.example",
+    "industry": "workflow automation",
+    "size_band": "501-1000",
+    "region": "asia pacific",
+    "cloud_focus": [
+      "gcp"
+    ]
+  },
+  {
+    "id": "c07",
+    "name": "MetricVale",
+    "domain": "metricvale.example",
+    "industry": "analytics",
+    "size_band": "51-200",
+    "region": "north america",
+    "cloud_focus": [
+      "aws"
+    ]
+  },
+  {
+    "id": "c08",
+    "name": "SecureSpruce",
+    "domain": "securespruce.example",
+    "industry": "cybersecurity",
+    "size_band": "201-500",
+    "region": "europe",
+    "cloud_focus": [
+      "azure"
+    ]
+  },
+  {
+    "id": "c09",
+    "name": "FlowQuarry",
+    "domain": "flowquarry.example",
+    "industry": "data infrastructure",
+    "size_band": "501-1000",
+    "region": "asia pacific",
+    "cloud_focus": [
+      "gcp"
+    ]
+  },
+  {
+    "id": "c10",
+    "name": "DeskOrbit",
+    "domain": "deskorbit.example",
+    "industry": "customer support",
+    "size_band": "51-200",
+    "region": "north america",
+    "cloud_focus": [
+      "aws"
+    ]
+  }
+]

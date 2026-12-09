@@ -1,0 +1,25 @@
+{
+  "half_life_days": 45,
+  "marketplace": {
+    "hiring_cloud_alliances": 9,
+    "hiring_marketplace_ops": 10,
+    "hiring_partnerships": 2,
+    "marketplace_launch": 10,
+    "cloud_partnership_announcement": 8,
+    "cosell_activity": 9,
+    "funding_round": 3,
+    "partner_program_launch": 2,
+    "channel_expansion": 1
+  },
+  "prm": {
+    "hiring_cloud_alliances": 3,
+    "hiring_marketplace_ops": 1,
+    "hiring_partnerships": 10,
+    "marketplace_launch": 1,
+    "cloud_partnership_announcement": 3,
+    "cosell_activity": 3,
+    "funding_round": 3,
+    "partner_program_launch": 10,
+    "channel_expansion": 9
+  }
+}
