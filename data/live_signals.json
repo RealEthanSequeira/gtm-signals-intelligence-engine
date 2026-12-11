@@ -1,0 +1,62 @@
+[
+  {
+    "id": "live-84978117fcfe",
+    "company_id": "asana",
+    "type": "partner_program_launch",
+    "source": "https://www.asana.com/jobs/apply/8335920?gh_jid=8335920",
+    "date": "2026-11-09",
+    "title": "Asana is hiring: Partner Program Operations Manager",
+    "summary": "Open role: Partner Program Operations Manager (San Francisco, Chicago, New York City).",
+    "strength": 4
+  },
+  {
+    "id": "live-393dc79e15d7",
+    "company_id": "brex",
+    "type": "hiring_partnerships",
+    "source": "https://www.brex.com/careers/8934022002?gh_jid=8934022002",
+    "date": "2026-12-01",
+    "title": "Brex is hiring: Startup & VC Partnerships Manager",
+    "summary": "Open role: Startup & VC Partnerships Manager (San Francisco, California, United States). Also listed as 'Startup Partnerships Associate'.",
+    "strength": 4
+  },
+  {
+    "id": "live-4dddb67e3609",
+    "company_id": "brex",
+    "type": "hiring_partnerships",
+    "source": "https://www.brex.com/careers/8864648002?gh_jid=8864648002",
+    "date": "2026-12-01",
+    "title": "Brex is hiring: Venture Partnerships Associate",
+    "summary": "Open role: Venture Partnerships Associate (San Francisco, California, United States).",
+    "strength": 4
+  },
+  {
+    "id": "live-4e16b36864b3",
+    "company_id": "brex",
+    "type": "hiring_partnerships",
+    "source": "https://www.brex.com/careers/8912611002?gh_jid=8912611002",
+    "date": "2026-12-01",
+    "title": "Brex is hiring: Partnerships Manager, Accounting Channel",
+    "summary": "Open role: Partnerships Manager, Accounting Channel (New York, United States, San Francisco, California, Seattle, Washington). Also listed as 'Accounting Partnerships Manager'.",
+    "strength": 4
+  },
+  {
+    "id": "live-0cdfbbf01bec",
+    "company_id": "klaviyo",
+    "type": "hiring_partnerships",
+    "source": "https://www.klaviyo.com/careers/jobs/8042236003?gh_jid=8042236003",
+    "date": "2026-11-20",
+    "title": "Klaviyo is hiring: Principal Tech Partner Manager II",
+    "summary": "Open role: Principal Tech Partner Manager II (Boston, MA; Denver, CO; San Francisco, CA).",
+    "strength": 4
+  },
+  {
+    "id": "live-2ecf9715f915",
+    "company_id": "ramp",
+    "type": "funding_round",
+    "source": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQmtDWkliRlRySXZybVd3dVp0aWNmdkJnaHZrdVUxWHg0LTQ3dW5kOEplTGNkMnhGVjFTQWdhV3dOYkxZcE1wYTUwMko4ZHk2RjdmY0xPblBXbC1IRGdCU0pqOXF4YmFhbHVrNUtvYzl5VE5GZUE0ejdiUzZJZHRkNWhyWUwybjNhTnlkaUZkVWJqYWd4Z09laTlXU182WWktOVFQT005V2JXNThJNFdpSg?oc=5",
+    "date": "2026-10-09",
+    "title": "News: Ramp Hits $60 Billion Valuation in $1.85 Billion Funding Round",
+    "summary": "Ramp Hits $60 Billion Valuation in $1.85 Billion Funding Round \u00a0\u00a0 Bloomberg Corroborated across 15 headlines.",
+    "strength": 4
+  }
+]

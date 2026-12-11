@@ -1,10 +1,11 @@
-"""Command-line ingestion, scoring, SQL ranking, explanations, and demo."""
+"""Command-line collection, ingestion, scoring, SQL ranking, explanations, and demo."""
 import argparse
+import json
 from datetime import date
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
-from . import db
+from . import db, live
 from .classify import mismatches
 from .explain import explain
 from .ingest import load
@@ -23,6 +24,34 @@ def ingest_data(connection: sqlite3.Connection, companies: Path, signals: Path) 
             print(" | ".join(row))
     db.ingest(connection, accounts, evidence)
     print(f"Ingested {len(accounts)} companies and {len(evidence)} signals; {len(warnings)} classification mismatches.")
+
+
+def collect_live(companies_path: Path, boards_path: Path, out_path: Path, days: int) -> None:
+    """Collect live evidence, merge it into the signals file, and report per company."""
+    companies = live.load_company_rows(companies_path)
+    boards = live.load_boards(boards_path)
+    today = date.today()
+    found, warnings = live.collect(companies, boards, today, days)
+    existing = []
+    if out_path.exists():
+        payload = json.loads(out_path.read_text())
+        if not isinstance(payload, list):
+            raise ValueError(f"{out_path}: expected a JSON array")
+        existing = payload
+    merged, added = live.merge(existing, found)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(merged, indent=2) + "\n")
+    for warning in warnings:
+        print(f"WARNING: source skipped: {warning}")
+    per_company: dict[str, int] = {}
+    for signal in found:
+        per_company[signal.company_id] = per_company.get(signal.company_id, 0) + 1
+    names = {c.id: c.name for c in companies}
+    print("Company | New signals")
+    for company in companies:
+        print(f"{names[company.id]} | {per_company.get(company.id, 0)}")
+    print(f"Collected {added} new live signals from {len(companies)} companies "
+          f"({len(merged)} total in {out_path}); {len(warnings)} sources skipped.")
 
 
 def print_ranking(connection: sqlite3.Connection, mode: str) -> None:
@@ -57,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
     """Parse CLI options and return a process exit code."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for command in ("ingest", "score", "rank", "explain", "demo"):
+    for command in ("ingest", "score", "rank", "explain", "demo", "collect"):
         sub = commands.add_parser(command)
         sub.add_argument("--db", type=Path, default=Path("gtm_signals.db"))
         if command in ("score", "rank", "explain"):
@@ -71,11 +100,21 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--signals", type=Path, default=ROOT / "data/signals.json")
         if command == "explain":
             sub.add_argument("--company", required=True)
+        if command == "collect":
+            sub.add_argument("--companies", type=Path, default=ROOT / "data/companies.live.example.json")
+            sub.add_argument("--boards", type=Path, default=ROOT / "config/boards.example.json")
+            sub.add_argument("--out", type=Path, default=ROOT / "data/live_signals.json")
+            sub.add_argument("--days", type=int, default=90)
     args = parser.parse_args(argv)
     try:
         config = load_weights(args.weights) if hasattr(args, "weights") else None
         if args.command == "demo":
             run_demo(args.as_of, config)
+            return 0
+        if args.command == "collect":
+            if args.days <= 0:
+                raise ValueError("--days must be positive")
+            collect_live(args.companies, args.boards, args.out, args.days)
             return 0
         connection = db.connect(args.db)
         try:
@@ -86,6 +125,8 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 companies, signals = db.dataset(connection)
                 if args.command == "score":
+                    if not companies:
+                        raise ValueError("No companies in the database; run ingest first")
                     db.persist(connection, score(companies, signals, args.mode, args.as_of, config))
                     print(f"Scored {len(companies)} companies for {args.mode} as of {args.as_of}.")
                 else:

@@ -28,6 +28,36 @@ Explain
 ↓  
 Rank
 
+## Milestone 2: live collection
+
+Milestone 2 adds live evidence collection from free public sources with no API keys:
+
+- **Google News RSS** per company for funding, partnership, marketplace, and channel coverage. The feed's terms restrict it to personal, non-commercial use, which fits this portfolio project; any use beyond that should move to a licensed news data source.
+- **Public Greenhouse and Lever job boards** for direct hiring evidence, with board slugs configured per company in a boards file.
+
+The two source kinds are not equally strong. Job postings are direct, first-party evidence of a funded hiring motion. News hits are third-party leads that need human verification. Signals keep that distinction visible: hiring signals read "Company is hiring: Role" and news signals carry a "News: " prefix.
+
+```bash
+python -m gtm_signals collect \
+  --companies data/companies.live.example.json \
+  --boards config/boards.example.json \
+  --out data/live_signals.json \
+  --days 90
+python -m gtm_signals ingest --db live.db --companies data/companies.live.example.json --signals data/live_signals.json
+python -m gtm_signals score --db live.db --mode prm
+python -m gtm_signals rank --db live.db --mode prm
+python -m gtm_signals explain --db live.db --mode prm --company Brex
+```
+
+Collection uses the same classifier, validation, scoring, and explanation code as the sample dataset. Collected signals merge by deterministic ID, so recollection is idempotent. Quality controls:
+
+- A news item only counts when the headline mentions the company name as a standalone, correctly cased subject. Google News matches on article bodies, so without this check a query for Ramp also returns stories about a Senate campaign ramp-up, and a gala raising money for "Opera Orlando Education and Outreach" lands on Outreach. Matches where the name only trails a list as the headline's final word are rejected as non-subjects.
+- Coverage of one event clusters together: headlines close in time with similar wording score as a single signal marked "Corroborated across N headlines", so corroboration never adds points on its own. Differently worded events stay separate, and distinct events cap at three per company and signal type.
+- Job postings dedupe by their body text: boards repost one requisition per location and sometimes relist it under a second title (Brex listed one accounting partnerships role as both "Accounting Partnerships Manager" and "Partnerships Manager, Accounting Channel" with identical descriptions). One requisition is one signal, with locations and alternate titles merged into the summary.
+- A failed source is reported as a warning and skipped; collection continues with the rest.
+
+Known limits: generic company names can still see false positives despite the subject check (treat "News: " items as leads to verify, not evidence), hiring evidence only covers companies on Greenhouse or Lever, and live output drifts as sources change. See [the captured live demo](demo/live-output.md); the sample-data demo stays the reproducible one.
+
 ## Scoring Modes
 
 ### Marketplace Mode
@@ -113,7 +143,7 @@ This project will progressively develop practical skills in:
 
 ## Project Status
 
-Milestone 1 is shipped: sample ingestion, classification, Marketplace and PRM scoring, SQL ranking, explanations, tests, and captured demo output. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Milestone 1 shipped sample ingestion, classification, Marketplace and PRM scoring, SQL ranking, explanations, tests, and captured demo output. Milestone 2 adds live collection from Google News and public job boards with dedupe and attribution controls. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Quickstart
 

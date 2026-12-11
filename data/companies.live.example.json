@@ -1,0 +1,83 @@
+[
+  {
+    "id": "ramp",
+    "name": "Ramp",
+    "domain": "ramp.com",
+    "industry": "fintech",
+    "size_band": "501-1000",
+    "region": "north america",
+    "cloud_focus": ["aws"]
+  },
+  {
+    "id": "workato",
+    "name": "Workato",
+    "domain": "workato.com",
+    "industry": "integration platform",
+    "size_band": "501-1000",
+    "region": "north america",
+    "cloud_focus": ["aws", "gcp"]
+  },
+  {
+    "id": "webflow",
+    "name": "Webflow",
+    "domain": "webflow.com",
+    "industry": "web development",
+    "size_band": "501-1000",
+    "region": "north america",
+    "cloud_focus": ["aws", "gcp"]
+  },
+  {
+    "id": "airtable",
+    "name": "Airtable",
+    "domain": "airtable.com",
+    "industry": "collaboration software",
+    "size_band": "501-1000",
+    "region": "north america",
+    "cloud_focus": ["aws"]
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "domain": "asana.com",
+    "industry": "work management",
+    "size_band": "1001-5000",
+    "region": "north america",
+    "cloud_focus": ["aws"]
+  },
+  {
+    "id": "fivetran",
+    "name": "Fivetran",
+    "domain": "fivetran.com",
+    "industry": "data integration",
+    "size_band": "501-1000",
+    "region": "north america",
+    "cloud_focus": ["aws", "gcp", "azure"]
+  },
+  {
+    "id": "klaviyo",
+    "name": "Klaviyo",
+    "domain": "klaviyo.com",
+    "industry": "marketing automation",
+    "size_band": "1001-5000",
+    "region": "north america",
+    "cloud_focus": ["aws", "gcp"]
+  },
+  {
+    "id": "brex",
+    "name": "Brex",
+    "domain": "brex.com",
+    "industry": "fintech",
+    "size_band": "501-1000",
+    "region": "north america",
+    "cloud_focus": ["aws"]
+  },
+  {
+    "id": "outreach",
+    "name": "Outreach",
+    "domain": "outreach.io",
+    "industry": "sales engagement",
+    "size_band": "501-1000",
+    "region": "north america",
+    "cloud_focus": ["aws"]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "ramp": {"platform": "greenhouse", "slug": "ramp"},
+  "workato": {"platform": "greenhouse", "slug": "workato"},
+  "webflow": {"platform": "greenhouse", "slug": "webflow"},
+  "airtable": {"platform": "greenhouse", "slug": "airtable"},
+  "asana": {"platform": "greenhouse", "slug": "asana"},
+  "fivetran": {"platform": "greenhouse", "slug": "fivetran"},
+  "klaviyo": {"platform": "greenhouse", "slug": "klaviyo"},
+  "brex": {"platform": "greenhouse", "slug": "brex"},
+  "outreach": {"platform": "lever", "slug": "outreach"}
+}

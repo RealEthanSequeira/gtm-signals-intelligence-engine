@@ -2,15 +2,41 @@
 from .models import Signal
 
 RULES: dict[str, tuple[str, ...]] = {
-    "hiring_cloud_alliances": ("hiring cloud alliance", "cloud alliances leader"),
-    "hiring_marketplace_ops": ("hiring marketplace", "marketplace operations role"),
-    "hiring_partnerships": ("hiring partnership", "partner operations role"),
-    "marketplace_launch": ("marketplace launch", "listed on aws marketplace"),
-    "cloud_partnership_announcement": ("cloud partnership", "aws partner", "azure partner"),
-    "cosell_activity": ("co-sell", "cosell"),
-    "funding_round": ("funding round", "series a", "series b"),
-    "partner_program_launch": ("partner program", "reseller program"),
-    "channel_expansion": ("channel expansion", "expanding reseller"),
+    "hiring_cloud_alliances": (
+        "hiring cloud alliance", "cloud alliances leader", "cloud alliances",
+        "alliances manager", "alliance manager", "strategic alliances",
+        "partner development",
+    ),
+    "hiring_marketplace_ops": (
+        "hiring marketplace", "marketplace operations role", "marketplace operations",
+        "marketplace manager",
+    ),
+    "hiring_partnerships": (
+        "hiring partnership", "partner operations role", "head of partnerships",
+        "director of partnerships", "partnerships manager", "partnerships lead",
+        "partner operations", "partner manager", "partnerships associate",
+    ),
+    "marketplace_launch": (
+        "marketplace launch", "listed on aws marketplace", "aws marketplace",
+        "azure marketplace", "google cloud marketplace",
+    ),
+    "cloud_partnership_announcement": (
+        "cloud partnership", "aws partner", "azure partner", "google cloud partner",
+        "partnership with aws", "partnership with azure", "partnership with google cloud",
+    ),
+    "cosell_activity": ("co-sell", "cosell", "co-selling"),
+    "funding_round": (
+        "funding round", "series a", "series b", "series c", "series d",
+        "raises $", "raised $", "secures $", "lands $",
+    ),
+    "partner_program_launch": (
+        "partner program", "reseller program", "launches partner",
+        "channel program", "partner network",
+    ),
+    "channel_expansion": (
+        "channel expansion", "expanding reseller", "channel sales",
+        "channel account manager", "reseller network", "channel manager",
+    ),
 }
 
 
